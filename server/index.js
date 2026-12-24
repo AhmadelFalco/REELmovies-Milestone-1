@@ -1,23 +1,43 @@
-require('dotenv').config();   // here when the library of dotenv is loaded, it will load the variables from the .env file to the environment variables (process.env)
-const express = require('express'); //here the exprss framework is loaded 
-const mongoose = require('mongoose'); // here we lode the mongoose library so we can connect to mongo
+require('dotenv').config();
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+const session = require('express-session');
+const { MongoStore } = require('connect-mongo');
 
-const app = express(); //here we build the server using express framework
-const PORT = process.env.PORT;
+const app = express();
+const PORT = process.env.PORT || 5000;
+const isProd = process.env.NODE_ENV === 'production';
+
+app.set('trust proxy', 1);
+
+app.use(cors({
+  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  credentials: true,
+}));
 
 app.use(express.json());
-// Register Express's built-in JSON middleware:
-// it parses incoming JSON request bodies and exposes them on req.body way
+
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  store: MongoStore.create({ mongoUrl: process.env.MONGO_URI }),
+  cookie: {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax',
+    maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+  },
+}));
 
 app.get('/', (req, res) => {
   res.json({ message: 'REELMovies API is running!' });
 });
 
-mongoose
-.connect(process.env.MONGO_URI)
-.then(() => {
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => {
     console.log('Connected to MongoDB');
-    app.listen(PORT);
-  }).catch((err) => {
-    console.error('MongoDB connection error:', err.message);
-  });
+    app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+  })
+  .catch((err) => console.error('MongoDB connection error:', err.message));
