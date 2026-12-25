@@ -1,22 +1,18 @@
 # AI-USE Declaration
 
 ## Tools Used
--Gemini 
--Deepseek
-I used these models so I can build the project step by step as I like these models
+- Google Antigravity / Gemini
+- DeepSeek
 
 ## Purpose of AI Usage
-Generative AI was used as a development assistant to support the following tasks:
-- **Code Explanation:** Explaining React concepts such as `useState`, props, destructuring, and the `map`, `filter`, and `sort` array methods.
-- **Debugging & Troubleshooting:** Assisting with Git configuration issues (e.g., fixing commit author identity) and resolving React routing errors and when I uploaded the project on Render I had some routing issues.
-- **UI/UX Styling:** Providing Tailwind CSS utility classes for responsive grid layouts, forms, and hover effects.
-- **Documentation:** Helping format the `README.md` file and submission guidelines.
+Generative AI was used as a step-by-step development assistant for:
+- **Concept Explanation:** Explaining Node.js vs npm, Express middleware, Mongoose schemas, `ObjectId` references (`owner`), `.populate()`, CORS with credentials, `express-session` HTTP cookies, and Render proxy configuration (`trust proxy`).
+- **Backend Implementation Support:** Structuring the Express API (`server/`), Mongoose models, session storage (`connect-mongo`), `bcryptjs` password hashing, authentication routes, and CRUD routes with server-side ownership checks.
+- **Frontend Integration:** Wiring React components (`App.jsx`, `Navbar.jsx`, `Login.jsx`, `Register.jsx`, `Discover.jsx`, `MovieCard.jsx`) to the Express API via `fetch` with `credentials: 'include'`, adding loading/error/success/empty states, reset controls, and CSS `@media` responsive breakpoints.
+- **Debugging & Deployment:** Fixing the `User` schema `timestamps` placement, configuring Render environment variables, and updating documentation.
 
 ## Affected Files / Features
-- `src/components/MovieCard.jsx`: AI provided the initial Tailwind CSS card layout structure.
-- `src/components/Discover.jsx`: AI assisted in explaining and structuring the combined `filter()` and `sort()` logic.
-- `src/components/About.jsx`, `Login.jsx`, `Register.jsx`: AI provided the initial JSX boilerplate and Tailwind styling for forms and static sections.
-- `src/App.jsx`: AI assisted in setting up the React Router DOM structure.
-- `README.md` & `AI-USE.md`: AI helped format the Markdown documentation.
+- **Milestone 1:** `client/src/App.jsx`, `client/src/components/MovieCard.jsx`, `client/src/components/Discover.jsx`, `client/src/components/About.jsx`, `client/src/components/Login.jsx`, `client/src/components/Register.jsx`, `README.md`, `AI-USE.md`
+- **Milestone 2:** `server/index.js`, `server/models/User.js`, `server/models/Movie.js`, `server/middleware/auth.js`, `server/routes/auth.js`, `server/routes/movies.js`, `server/seed.js`, `client/src/api.js`, `client/src/App.jsx`, `client/src/components/Navbar.jsx`, `client/src/components/Login.jsx`, `client/src/components/Register.jsx`, `client/src/components/Discover.jsx`, `client/src/components/MovieCard.jsx`, `client/src/index.css`, `README.md`, `AI-USE.md`, `submission-links.txt`
 
-*Note: All AI-generated suggestions were reviewed, understood, and adapted by the team members of course so we have the design and devlopment word on building this project. The team takes full responsibility for the correctness and functionality and understanding of the submitted code.*
+*Note: All AI-assisted code and suggestions were reviewed, tested, and understood by the team. No secrets or credentials were committed to the repository.*
